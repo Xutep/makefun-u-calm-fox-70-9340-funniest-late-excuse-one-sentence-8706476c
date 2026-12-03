@@ -16,6 +16,8 @@ EXCUSE = (
 
 
 def main() -> None:
+    if not 1 <= len(EXCUSE) <= 199:
+        raise ValueError(f"excuse must be 1-199 chars, got {len(EXCUSE)}")
     output_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
